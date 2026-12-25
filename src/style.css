@@ -1,0 +1,95 @@
+:root {
+  --night: #152247;
+  --snow: #eef4ff;
+  --paper: #f8eedb;
+  --ink: #33211d;
+  --soft: #6d5148;
+  --berry: #a51d2b;
+  --berry-deep: #7c1220;
+  --line: #d9c5a5;
+}
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; }
+body {
+  background: linear-gradient(#0d1838, #2b3f77 55%, #a87c8d 78%, #e4ebf8 78.2%) fixed;
+  color: var(--ink);
+  font: 500 1.125rem/1.45 'Alegreya Sans', 'Nirmala UI', sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+body:not(.admin) { overflow: hidden; }
+#scene { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+#scene:active { cursor: grabbing; }
+h1 { font: 700 clamp(1.9rem, 8.6vw, 3rem)/1 'Cherry Swash', serif; color: var(--snow); text-wrap: balance; }
+
+body:not(.admin) main {
+  position: relative; height: 100dvh; pointer-events: none;
+  display: flex; flex-direction: column; justify-content: space-between; align-items: center;
+  padding: max(1.25rem, env(safe-area-inset-top)) 1rem max(1rem, env(safe-area-inset-bottom));
+}
+body:not(.admin) h1 { text-align: center; text-shadow: 0 2px 14px rgb(10 18 50 / .5); }
+
+/* The gift scene fills the space behind the title, so the title steps aside. */
+body:not(.admin) h1 { transition: opacity .6s; }
+.gifting h1 { opacity: 0; }
+
+.card {
+  position: relative; pointer-events: auto; width: 100%; max-width: 26rem;
+  background: var(--paper); border-radius: 14px; padding: 2.1rem 1.25rem 1.25rem;
+  box-shadow: 0 18px 40px -12px rgb(12 20 55 / .55), 0 2px 0 #d8c6a4;
+}
+.cap { position: absolute; left: -5px; top: -11px; width: calc(100% + 10px); height: 36px; fill: var(--snow); overflow: visible; filter: drop-shadow(0 2px 1px rgb(80 95 150 / .35)); pointer-events: none; }
+#panel { max-height: 48dvh; overflow-y: auto; overscroll-behavior: contain; padding: 3px; margin: -3px; }
+#panel > * + * { margin-top: .8rem; }
+h2 { font: 700 1.55rem/1.15 'Cherry Swash', 'Nirmala UI', serif; color: var(--berry-deep); text-wrap: balance; overflow-wrap: anywhere; }
+h2:focus { outline: none; }
+.big { font: 700 2.6rem/1.15 Kalam, 'Nirmala UI', sans-serif; color: var(--berry); overflow-wrap: anywhere; }
+label { display: block; font-weight: 700; margin-bottom: .3rem; }
+input {
+  width: 100%; min-height: 3.2rem; padding: .3rem .9rem; border-radius: 9px; border: 2px solid var(--line);
+  background: #fffaf0; color: var(--ink); font: 400 1.4rem Kalam, 'Nirmala UI', sans-serif;
+}
+input:focus { outline: 3px solid #e2a3a0; outline-offset: 0; border-color: var(--berry); }
+input::placeholder { color: #94796a; }
+button {
+  min-height: 3rem; padding: .45rem 1.1rem; border: 0; border-radius: 9px; cursor: pointer;
+  background: var(--berry); color: #fff8ec; font: 700 1.15rem 'Alegreya Sans', sans-serif;
+  box-shadow: 0 4px 0 var(--berry-deep); transition: transform .12s, box-shadow .12s, background .15s;
+}
+button:hover { background: #b62635; }
+button:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--berry-deep); }
+button:disabled { opacity: .6; cursor: default; }
+button.quiet { background: #eadbbd; color: var(--ink); box-shadow: 0 3px 0 #cdb88f; }
+button.quiet:hover { background: #f0e4cb; }
+button.link { background: none; box-shadow: none; color: var(--berry-deep); text-decoration: underline; text-underline-offset: 3px; padding-inline: .3rem; min-height: 2.75rem; }
+:is(button, summary, a):focus-visible { outline: 3px solid #2a4486; outline-offset: 3px; }
+.wide { width: 100%; }
+.row { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
+.row > button:not(.link) { flex: 1 1 auto; }
+.error { color: #96101f; font-weight: 700; }
+.error:empty { display: none; }
+.soft { color: var(--soft); }
+details { border-top: 2px dashed var(--line); padding-top: .3rem; }
+summary { cursor: pointer; font-weight: 700; min-height: 2.6rem; display: flex; align-items: center; justify-content: space-between; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: 'Show names'; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
+[open] > summary::after { content: 'Hide names'; }
+.names { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .1rem 1rem; font: 400 1.15rem/1.6 Kalam, 'Nirmala UI', sans-serif; }
+.names .me { color: var(--berry); font-weight: 700; }
+
+@media (min-width: 900px), (min-aspect-ratio: 85/100) {
+  body:not(.admin) main { width: min(44vw, 34rem); justify-content: center; align-items: flex-start; gap: 2.2rem; padding-left: clamp(1.25rem, 6vw, 6rem); }
+  body:not(.admin) h1 { text-align: left; font-size: clamp(2.2rem, 5.4vw, 5rem); }
+}
+@media (min-width: 900px) { .card { padding: 2.5rem 1.75rem 1.6rem; } }
+@media (max-height: 480px) { body:not(.admin) main { gap: 1.4rem; } body:not(.admin) h1 { font-size: 1.8rem; } #panel { max-height: 55dvh; } }
+
+/* Organiser page */
+.admin main { max-width: 44rem; margin: 0 auto; padding: 2.5rem 1rem 4rem; }
+.admin h1 { margin-bottom: 1.6rem; }
+.admin .card { max-width: none; padding-top: 1.4rem; }
+.admin .card + .card { margin-top: 1.2rem; }
+.admin .card > * + * { margin-top: .8rem; }
+.admin ul { list-style: none; padding: 0; }
+.admin li { display: flex; align-items: center; gap: .4rem .8rem; flex-wrap: wrap; padding: .35rem 0; border-top: 1px solid var(--line); }
+.admin li .who { flex: 1 1 9rem; font: 400 1.25rem Kalam, 'Nirmala UI', sans-serif; overflow-wrap: anywhere; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
