@@ -21,6 +21,8 @@ While editing the design, run `npm run server` and `npm run dev` together and op
 in Render. It uses its own database, `rm_secret_santa`. It refuses to start online without `MONGO_URI`, because
 Render wipes files on restart and the names would be lost. Run one instance only: state is held in memory.
 
+The site visits itself every 10 minutes so Render's free plan does not put it to sleep. This stops at `KEEPALIVE_UNTIL`.
+
 ## How the draw works
 
 The names are shuffled into one loop and each person gifts the next. Nobody gets themselves, everyone gets exactly one

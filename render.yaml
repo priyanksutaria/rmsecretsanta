@@ -17,3 +17,6 @@ services:
         value: rm_secret_santa
       - key: EVENT_LABEL
         value: Sunday, 27 December
+      # Stop keeping the free site awake after this moment (end of Monday 28 December, India time).
+      - key: KEEPALIVE_UNTIL
+        value: "2026-12-29T00:00:00+05:30"
