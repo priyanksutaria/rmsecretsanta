@@ -58,6 +58,7 @@ function nameForm(opts: { label: string; value: string; button: string; submit: 
   return el(
     'form',
     {
+      class: 'name-form',
       noValidate: true,
       onsubmit: async (e: Event) => {
         e.preventDefault();
@@ -75,7 +76,6 @@ function nameForm(opts: { label: string; value: string; button: string; submit: 
     el('label', { htmlFor: 'name' }, opts.label),
     input,
     error,
-    el('div', { style: 'height:.8rem' }),
     button,
   );
 }
@@ -149,7 +149,7 @@ function render() {
   else if (screen === 'wait')
     show(
       el('h2', {}, `You're on the tree, ${s.me!.name}`),
-      el('p', {}, "When the organiser starts the draw, a wrapped box lands here with your secret person's name inside. Save your link to open it from any phone."),
+      el('p', {}, "When the draw starts, a box lands here with your secret person's name inside. Save your link to open it on any phone."),
       el('div', { class: 'row' }, saveLinkButton(), el('button', { class: 'link', type: 'button', onclick: () => ((editing = true), render()) }, 'Fix my name')),
       nameList(s),
     );

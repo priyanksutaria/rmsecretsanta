@@ -82,7 +82,7 @@ export function createScene(canvas: HTMLCanvasElement) {
   /** Camera spot that centres the subject in the open part of the screen and fits it there. */
   function goal(): typeof pose {
     const gifting = view === 'gift';
-    const tall = gifting ? (W < 600 ? 3.3 : 4.1) : W < 600 ? 6.5 : 8.7;
+    const tall = gifting ? (W < 600 ? 3.6 : 4.1) : 8.5;
     const wide = gifting ? 3 : 5.2;
     const mid = gifting ? 1.36 : 7.75 - tall / 2;
     const perHeight = 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));

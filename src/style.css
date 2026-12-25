@@ -83,6 +83,28 @@ summary::after { content: 'Show names'; font-weight: 500; text-decoration: under
 @media (min-width: 900px) { .card { padding: 2.5rem 1.75rem 1.6rem; } }
 @media (max-height: 480px) { body:not(.admin) main { gap: 1.4rem; } body:not(.admin) h1 { font-size: 1.8rem; } #panel { max-height: 55dvh; } }
 
+.name-form button { margin-top: .8rem; }
+
+/* Phones: a slim panel, so the scene gets most of the screen. */
+@media (max-width: 600px) and (min-height: 481px) {
+  body:not(.admin) { font-size: 1rem; line-height: 1.35; }
+  body:not(.admin) main { padding-inline: .7rem; padding-bottom: max(.7rem, env(safe-area-inset-bottom)); }
+  body:not(.admin) .card { padding: 1.55rem .95rem .7rem; }
+  body:not(.admin) .cap { height: 28px; top: -9px; }
+  #panel { max-height: 42dvh; }
+  #panel > * + * { margin-top: .5rem; }
+  #panel h2 { font-size: 1.22rem; }
+  #panel .big { font-size: 2rem; line-height: 1.2; margin-top: .3rem; }
+  #panel button { min-height: 2.75rem; padding: .3rem .85rem; font-size: 1.05rem; }
+  .name-form { display: grid; grid-template-columns: 1fr auto; gap: .4rem .55rem; align-items: start; padding-bottom: 4px; }
+  .name-form label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .name-form input { min-height: 2.75rem; padding: .1rem .7rem; font-size: 1.2rem; min-width: 0; }
+  .name-form button { margin: 0; width: auto; grid-area: 1 / 2; }
+  .name-form .error { grid-column: 1 / -1; }
+  #panel details { border-top-width: 1px; padding-top: 0; }
+  #panel summary { min-height: 2.5rem; }
+}
+
 /* Organiser page */
 .admin main { max-width: 44rem; margin: 0 auto; padding: 2.5rem 1rem 4rem; }
 .admin h1 { margin-bottom: 1.6rem; }
